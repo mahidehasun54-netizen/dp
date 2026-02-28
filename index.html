@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Deposit Gateway - Jihad</title>
+    <style>
+        :root {
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --bg: #0b0e14;
+            --glass: rgba(255, 255, 255, 0.07);
+        }
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background: var(--bg); 
+            color: #fff; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0;
+            overflow-x: hidden;
+        }
+        .container { 
+            width: 95%; 
+            max-width: 420px; 
+            background: var(--glass); 
+            backdrop-filter: blur(20px); 
+            border-radius: 30px; 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            box-shadow: 0 0 30px rgba(79, 172, 254, 0.2); 
+            overflow: hidden; 
+            position: relative;
+            animation: fadeIn 0.8s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+        /* Back Button Style */
+        .back-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 12px;
+            z-index: 10;
+            display: none; /* শুরুতে লুকানো */
+            transition: 0.3s;
+        }
+        .back-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+        .header-img { width: 100%; height: auto; border-bottom: 2px solid var(--primary); }
+        .content { padding: 25px; text-align: center; }
+        
+        h2 { font-size: 26px; margin-bottom: 10px; background: linear-gradient(to right, #fff, var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        p { color: #a4b0be; font-size: 14px; margin-bottom: 20px; }
+
+        input { 
+            width: 100%; padding: 15px; margin-bottom: 15px; 
+            background: rgba(0, 0, 0, 0.3); border: 1.5px solid rgba(255,255,255,0.1); 
+            border-radius: 15px; color: #fff; font-size: 16px; outline: none; transition: 0.3s;
+            box-sizing: border-box;
+        }
+        input::placeholder { color: rgba(255, 255, 255, 0.4); }
+        input.error { border-color: #ff4757; animation: shake 0.3s ease-in-out; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .btn { 
+            background: linear-gradient(45deg, var(--secondary), var(--primary)); 
+            color: #000; border: none; padding: 16px; border-radius: 15px; 
+            cursor: pointer; width: 100%; font-size: 18px; font-weight: bold; 
+            transition: 0.3s; box-shadow: 0 5px 15px rgba(0, 242, 254, 0.4);
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0, 242, 254, 0.6); }
+
+        .method-flex { display: flex; gap: 15px; margin: 10px 0 25px; }
+        .method-btn { 
+            flex: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); 
+            padding: 10px; border-radius: 20px; cursor: pointer; transition: 0.3s; 
+        }
+        .method-btn:hover { border-color: var(--primary); background: rgba(0, 242, 254, 0.1); }
+        .method-btn img { width: 100%; border-radius: 12px; }
+
+        .info-box { background: rgba(255, 255, 255, 0.03); border: 1px dashed var(--primary); padding: 20px; border-radius: 15px; margin-bottom: 20px; position: relative; }
+        .copy-badge { position: absolute; top: -10px; right: 10px; background: var(--primary); color: #000; font-size: 10px; font-weight: bold; padding: 4px 10px; border-radius: 20px; cursor: pointer; }
+
+        .hidden { display: none; }
+        .success-icon { font-size: 70px; color: #00ff88; text-shadow: 0 0 20px rgba(0, 255, 136, 0.5); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <button class="back-btn" id="mainBackBtn" onclick="goBack()">⬅ Back</button>
+    <img src="https://i.ibb.co/LXKdMpqt/8323875349-27728.jpg" class="header-img">
+
+    <div class="content">
+        <div id="step1">
+            <h2>Deposit Panel</h2>
+            <p>Enter the amount you want to deposit</p>
+            <input type="number" id="amount" placeholder="Amount (৳)">
+            <button class="btn" onclick="nextStep(2)">Next Step</button>
+        </div>
+
+        <div id="step2" class="hidden">
+            <h2>Select Method</h2>
+            <p>Choose your preferred payment method</p>
+            <div class="method-flex">
+                <div class="method-btn" onclick="selectMethod('bKash', '01836614491')">
+                    <img src="https://i.ibb.co/1xzNWrd/8323875349-27730.jpg" alt="bKash">
+                </div>
+                <div class="method-btn" onclick="selectMethod('Nagad', '01806280843')">
+                    <img src="https://i.ibb.co/65r7XcY/8323875349-27732.jpg" alt="Nagad">
+                </div>
+            </div>
+        </div>
+
+        <div id="step3" class="hidden">
+            <h2 id="methodTitle">Payment</h2>
+            <div class="info-box">
+                <span class="copy-badge" id="copyBtn" onclick="copyNumber()">COPY</span>
+                <p style="margin:0; color:var(--primary)">Personal Number:</p>
+                <p style="font-size: 24px; margin: 10px 0; letter-spacing: 2px;"><b id="displayNumber"></b></p>
+                <small style="color:#ff4757">Send money and enter TrxID below</small>
+            </div>
+            <input type="text" id="trxid" placeholder="Enter Transaction ID Here">
+            <button class="btn" onclick="submitToBot()">Submit Request</button>
+        </div>
+
+        <div id="step4" class="hidden">
+            <div class="success-icon">✓</div>
+            <h2>Thank You!</h2>
+            <p>Your deposit request has been sent successfully.</p>
+            <button class="btn" onclick="location.reload()">New Deposit</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentStep = 1;
+    let depAmount = "";
+    let depMethod = "";
+    let depNumber = "";
+    const BOT_TOKEN = "8557318832:AAHahmWWmf_UEmqeazpuvKJk8bs4U3dsG04";
+    const CHAT_ID = "8323875349";
+
+    function getTelegramID() {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get('id') || "Unknown";
+    }
+
+    function showStep(step) {
+        currentStep = step;
+        document.querySelectorAll('.content > div').forEach(el => el.classList.add('hidden'));
+        document.getElementById('step' + step).classList.remove('hidden');
+        
+        // ব্যাক বাটন কন্ট্রোল
+        if(step > 1 && step < 4) {
+            document.getElementById('mainBackBtn').style.display = 'block';
+        } else {
+            document.getElementById('mainBackBtn').style.display = 'none';
+        }
+    }
+
+    function nextStep(step) {
+        if(step === 2) {
+            depAmount = document.getElementById('amount').value;
+            if(!depAmount || depAmount < 10) { alert("Min. amount is 10 TK"); return; }
+        }
+        showStep(step);
+    }
+
+    function goBack() {
+        if(currentStep > 1) showStep(currentStep - 1);
+    }
+
+    function selectMethod(m, num) {
+        depMethod = m;
+        depNumber = num;
+        document.getElementById('methodTitle').innerText = m + " Payment";
+        document.getElementById('displayNumber').innerText = num;
+        nextStep(3);
+    }
+
+    function copyNumber() {
+        navigator.clipboard.writeText(depNumber).then(() => {
+            const btn = document.getElementById('copyBtn');
+            btn.innerText = "COPIED!";
+            setTimeout(() => { btn.innerText = "COPY"; }, 2000);
+        });
+    }
+
+    function submitToBot() {
+        const trxInput = document.getElementById('trxid');
+        const trx = trxInput.value.trim();
+
+        if(trx === "") { 
+            trxInput.classList.add('error');
+            setTimeout(() => trxInput.classList.remove('error'), 1000);
+            alert("Lock out! Please enter Transaction ID."); 
+            return; 
+        }
+
+        const userID = getTelegramID();
+        const text = `🔔 **New Deposit Request**\n\n🆔 User ID: \`${userID}\`\n💰 Amount: ${depAmount} TK\n💳 Method: ${depMethod}\n🔢 Number: ${depNumber}\n🆔 TrxID: \`${trx}\`\n\n✅ Check and Approve!`;
+
+        fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: CHAT_ID, text: text, parse_mode: "Markdown" })
+        }).then(() => showStep(4));
+    }
+</script>
+</body>
+</html>
